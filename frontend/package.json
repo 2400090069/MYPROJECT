@@ -1,0 +1,36 @@
+{
+  "name": "meritflow---student-achievement-portal",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "ng serve --port 3001",
+    "build": "ng build",
+    "preview": "ng serve --configuration=production"
+  },
+  "dependencies": {
+    "@angular/animations": "^19.1.5",
+    "@angular/common": "^19.1.5",
+    "@angular/compiler": "^19.1.5",
+    "@angular/core": "^19.1.5",
+    "@angular/forms": "^19.2.18",
+    "@angular/platform-browser": "^19.1.5",
+    "@google/genai": "^1.38.0",
+    "@tsparticles/angular": "^3.0.0",
+    "@tsparticles/slim": "^3.9.1",
+    "rxjs": "^7.8.1",
+    "tslib": "^2.8.1",
+    "tsparticles": "^3.9.1",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^19.1.5",
+    "@angular/cli": "^19.1.5",
+    "@angular/compiler-cli": "^19.1.5",
+    "@types/node": "^22.14.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "~5.8.2"
+  }
+}

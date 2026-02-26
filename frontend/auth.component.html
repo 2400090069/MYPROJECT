@@ -1,0 +1,123 @@
+<div class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Dynamic Background (handled by global particles, but adds depth here) -->
+
+    <div class="w-full max-w-md relative z-10 animate-in">
+        <!-- Glass Card -->
+        <div
+            class="premium-glass p-8 md:p-10 rounded-[2.5rem] border border-black/5 shadow-2xl relative overflow-hidden">
+
+            <!-- Glow Effect -->
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl -ml-16 -mb-16 pointer-events-none">
+            </div>
+
+            <!-- Header -->
+            <div class="text-center mb-10 relative">
+                <div
+                    class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-2xl mx-auto flex items-center justify-center shadow-lg mb-4 transform -rotate-6">
+                    <span class="text-3xl">🎓</span>
+                </div>
+                <h1 class="text-3xl font-black text-gradient tracking-tight mb-2">MeritFlow</h1>
+                <p class="text-slate-500 text-sm font-medium">Student Achievement System</p>
+            </div>
+
+            <!-- Role Toggle -->
+            <div class="bg-zinc-100/50 p-1 rounded-2xl flex mb-8 border border-black/5 relative">
+                <div class="absolute inset-y-1 w-1/2 bg-white rounded-xl transition-all duration-300 shadow-md"
+                    [class.translate-x-full]="role === Role.ADMIN" [class.translate-x-0]="role === Role.STUDENT"></div>
+
+                <button (click)="setRole(Role.STUDENT)"
+                    class="flex-1 py-3 relative z-10 text-xs font-bold uppercase tracking-widest transition-colors"
+                    [class.text-indigo-600]="role === Role.STUDENT" [class.text-slate-800]="role !== Role.STUDENT">
+                    Student
+                </button>
+                <button (click)="setRole(Role.ADMIN)"
+                    class="flex-1 py-3 relative z-10 text-xs font-bold uppercase tracking-widest transition-colors"
+                    [class.text-indigo-600]="role === Role.ADMIN" [class.text-slate-800]="role !== Role.ADMIN">
+                    Admin
+                </button>
+            </div>
+
+            <!-- Form -->
+            <form (ngSubmit)="handleSubmit()" class="space-y-5">
+
+                <!-- Register Fields -->
+                <ng-container *ngIf="!isLogin">
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-slate-800 uppercase tracking-widest ml-1">Full
+                            Name</label>
+                        <input type="text" [(ngModel)]="name" name="name" required
+                            class="w-full bg-zinc-50/50 border border-zinc-200 focus:border-indigo-500 rounded-xl px-4 py-3 text-slate-800 outline-none transition-all placeholder:text-zinc-800 font-medium"
+                            placeholder="e.g. Alex Chen">
+                    </div>
+
+                    <div class="space-y-1" *ngIf="role === Role.STUDENT">
+                        <label class="text-[10px] font-black text-slate-800 uppercase tracking-widest ml-1">Student
+                            ID</label>
+                        <input type="text" [(ngModel)]="studentId" name="studentId" required
+                            class="w-full bg-zinc-50/50 border border-zinc-200 focus:border-indigo-500 rounded-xl px-4 py-3 text-slate-800 outline-none transition-all placeholder:text-zinc-800 font-medium"
+                            placeholder="e.g. 23000...">
+                    </div>
+                </ng-container>
+
+                <!-- Common Fields -->
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black text-slate-800 uppercase tracking-widest ml-1">Email
+                        Address</label>
+                    <input type="email" [(ngModel)]="email" name="email" required
+                        class="w-full bg-zinc-50/50 border border-zinc-200 focus:border-indigo-500 rounded-xl px-4 py-3 text-slate-800 outline-none transition-all placeholder:text-slate-400 font-medium"
+                        placeholder="name@university.edu">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black text-slate-800 uppercase tracking-widest ml-1">Password</label>
+                    <input type="password" [(ngModel)]="password" name="password" required
+                        class="w-full bg-zinc-50/50 border border-zinc-200 focus:border-indigo-500 rounded-xl px-4 py-3 text-slate-800 outline-none transition-all placeholder:text-slate-400 font-medium"
+                        placeholder="••••••••">
+                </div>
+
+                <div class="space-y-1" *ngIf="!isLogin">
+                    <label class="text-[10px] font-black text-slate-800 uppercase tracking-widest ml-1">Confirm
+                        Password</label>
+                    <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required
+                        class="w-full bg-zinc-50/50 border border-zinc-200 focus:border-indigo-500 rounded-xl px-4 py-3 text-slate-800 outline-none transition-all placeholder:text-slate-400 font-medium"
+                        placeholder="••••••••">
+                </div>
+
+                <!-- Error Message -->
+                <div *ngIf="error"
+                    class="bg-red-500/10 border border-red-500/20 rounded-xl p-3 text-center animate-shake">
+                    <p class="text-xs font-bold text-red-400">{{ error }}</p>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" [disabled]="isLoading"
+                    class="w-full bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white py-4 rounded-xl font-black uppercase tracking-widest text-xs shadow-lg shadow-indigo-500/10 transition-all flex items-center justify-center gap-2 group mt-4">
+                    <span *ngIf="isLoading" class="animate-spin text-lg">◌</span>
+                    <span *ngIf="!isLoading">{{ isLogin ? 'Access Portal' : 'Create Account' }}</span>
+                    <span *ngIf="!isLoading" class="group-hover:translate-x-1 transition-transform">→</span>
+                </button>
+            </form>
+
+            <!-- Toggle Mode -->
+            <div class="mt-8 text-center">
+                <p class="text-slate-800 text-xs font-medium">
+                    {{ isLogin ? "Don't have an account?" : "Already have an account?" }}
+                    <button (click)="toggleMode()"
+                        class="text-indigo-600 hover:text-indigo-700 font-bold ml-1 transition-colors">
+                        {{ isLogin ? 'Register Now' : 'Sign In' }}
+                    </button>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-8">
+            Secured by MeritFlow • v1.0.4
+        </p>
+    </div>
+</div>
